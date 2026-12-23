@@ -1,0 +1,102 @@
+:root {
+  color: #172033;
+  font-family: system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-width: 340px;
+}
+
+.popup {
+  display: grid;
+  gap: 16px;
+  padding: 16px;
+}
+
+h1 {
+  font-size: 18px;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+textarea {
+  box-sizing: border-box;
+  min-height: 100px;
+  resize: vertical;
+  width: 100%;
+}
+
+button {
+  background: #0085ff;
+  border: 0;
+  border-radius: 7px;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 700;
+  padding: 9px 12px;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+#character-count,
+.hint {
+  color: #5b6576;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.over-limit {
+  color: #b42318 !important;
+  font-weight: 700;
+}
+
+.image-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 12px;
+}
+
+.image-preview img {
+  border-radius: 6px;
+  height: 70px;
+  object-fit: cover;
+  width: 70px;
+}
+
+.account-actions {
+  border-top: 1px solid #d8dce5;
+  display: flex;
+  gap: 8px;
+  padding-top: 12px;
+}
+
+#logout-button {
+  background: #5b6576;
+}
+
+#result-message[data-type="error"] {
+  color: #b42318;
+}
+
+#result-message[data-type="success"] {
+  color: #087443;
+}
+
+#result-message[data-type="working"] {
+  color: #155eaa;
+}

@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "X Draft to Bluesky",
+  "version": "0.1.0",
+  "permissions": ["storage", "identity"],
+  "host_permissions": [
+    "https://x.com/*",
+    "https://bsky.social/*",
+    "https://*.bsky.network/*"
+  ],
+  "background": {
+    "service_worker": "src/background/service_worker.js",
+    "type": "module"
+  },
+  "content_scripts": [{
+    "matches": ["https://x.com/*"],
+    "js": ["src/content/x_composer.js"],
+    "css": ["src/content/composer_ui.css"],
+    "run_at": "document_idle"
+  }],
+  "action": {
+    "default_popup": "src/popup/popup.html"
+  },
+  "externally_connectable": {
+    "ids": ["*"],
+    "matches": [
+      "https://ewchen02.github.io/x-to-bluesky/*"
+    ]
+  }
+}

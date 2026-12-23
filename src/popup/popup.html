@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>X to Bluesky</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <header>
+        <h1>X to Bluesky</h1>
+        <p id="connection-status">Checking Bluesky connection...</p>
+      </header>
+
+      <section id="empty-state" hidden>
+        <p>Write a post on X, then select “Send to Bluesky.”</p>
+      </section>
+
+      <section id="draft-section" hidden>
+        <label for="draft-text">Draft from X</label>
+        <textarea id="draft-text" maxlength="300"></textarea>
+        <p id="character-count">0 / 300</p>
+
+        <label for="image-picker">Images for Bluesky</label>
+        <input id="image-picker" type="file" accept="image/*" multiple />
+        <p class="hint">Select up to four images.</p>
+        <div id="image-preview" class="image-preview"></div>
+
+        <button id="post-button" type="button">Post to Bluesky</button>
+        <p id="result-message" role="status"></p>
+      </section>
+
+      <section id="login-section" class="login-section">
+        <h2>Connect Bluesky</h2>
+
+        <label for="bluesky-handle">Bluesky handle</label>
+        <input
+          id="bluesky-handle"
+          type="text"
+          placeholder="yourhandle.bsky.social"
+          autocomplete="username"
+        />
+
+        <label for="bluesky-app-password">App password</label>
+        <input
+          id="bluesky-app-password"
+          type="password"
+          placeholder="xxxx-xxxx-xxxx-xxxx"
+          autocomplete="current-password"
+        />
+
+        <button id="connect-button" type="button">
+          Connect Bluesky
+        </button>
+      </section>
+
+      <section id="connected-section" class="account-actions" hidden>
+        <p id="connected-account"></p>
+        <button id="logout-button" type="button">Disconnect</button>
+      </section>
+    </main>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
